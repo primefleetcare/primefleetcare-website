@@ -241,6 +241,7 @@
   .skip-link { position: absolute; left: 16px; top: -48px; z-index: 300; background: var(--amber); color: var(--black); font-weight: 600; font-size: .85rem; padding: 10px 18px; border-radius: 100px; transition: top .15s; }
   .skip-link:focus { top: 12px; }
 </style>
+<link rel="stylesheet" href="/assets/site-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -265,9 +266,10 @@
     <a href="/" class="logo" aria-label="Prime Fleet Care home">Prime Fleet Care</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/#service">Services</a>
-      <a href="/#about">About Us</a>
+      <a href="/#about">Why us</a>
+      <a href="/#area">Areas</a>
+      <a href="/guides.html">Guides</a>
       <a href="/faqs.html" class="active">FAQs</a>
-      <a href="/#contact">Contact</a>
     </nav>
     <a href="/#booking" class="nav-cta">Book now</a>
   </div>
@@ -313,12 +315,13 @@
       <div class="footer-logo"><span class="footer-logo-text">Prime Fleet Care</span></div>
       <div class="footer-meta">Perth WA · ABN 70 690 186 586 · &copy; <span id="year"></span> Prime Fleet Care</div>
       <div class="footer-meta">
-        <a href="/truck-detailing.html">Truck detailing</a> &nbsp;·&nbsp; <a href="/aluminium-polishing.html">Aluminium polishing</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="tel:0449162476">0449 162 476</a> &nbsp;·&nbsp; <a href="mailto:info@primefleetcare.com.au">info@primefleetcare.com.au</a>
+        <a href="/truck-detailing.html">Truck detailing</a> &nbsp;·&nbsp; <a href="/aluminium-polishing.html">Aluminium polishing</a> &nbsp;·&nbsp; <a href="/guides.html">Guides</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="tel:0449162476">0449 162 476</a> &nbsp;·&nbsp; <a href="mailto:info@primefleetcare.com.au">info@primefleetcare.com.au</a>
       </div>
     </div>
   </div>
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/assets/site-nav.js" defer></script>
 </body>
 </html>
