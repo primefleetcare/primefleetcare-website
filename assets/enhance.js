@@ -7,11 +7,12 @@
   if (scene && !reduce) {
     var track = scene.querySelector('.scene-track');
     var caps = scene.querySelectorAll('.scene-caption p');
+    var stage = scene.querySelector('.scene-stage');
     var ticking = false;
     function update() {
       ticking = false;
       var r = track.getBoundingClientRect();
-      var total = r.height - window.innerHeight + 60;
+      var total = r.height - stage.offsetHeight;
       var p = Math.min(1, Math.max(0, (60 - r.top) / total));
       // ease the middle so the wipe lingers on the dirty truck first
       var e = Math.min(1, Math.max(0, (p - 0.08) / 0.84));
@@ -20,7 +21,8 @@
       caps[1].classList.toggle('on', e >= 0.5);
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
+    window.addEventListener('resize', function () { /* ignore iOS toolbar height jitter */ });
     update();
   } else if (scene) {
     scene.style.setProperty('--p', 1);

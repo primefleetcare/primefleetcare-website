@@ -3,9 +3,9 @@
 
 /* ---------- Pinned scroll scene ---------- */
 .scene { background: var(--black); }
-.scene-track { height: 240vh; position: relative; }
+.scene-track { height: 240vh; height: 240svh; position: relative; }
 .scene-stage {
-  position: sticky; top: 60px; height: calc(100vh - 60px); min-height: 520px;
+  position: sticky; top: 60px; height: calc(100vh - 60px); height: calc(100svh - 60px); min-height: 520px;
   display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
   max-width: 1080px; margin: 0 auto; padding: 0 24px;
 }
@@ -24,7 +24,7 @@
 .scene-hint { margin-top: 12px; font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
 .scene-media {
   position: relative; justify-self: center; width: min(100%, 440px);
-  aspect-ratio: 4 / 5; max-height: calc(100vh - 140px); border-radius: 6px; overflow: hidden;
+  aspect-ratio: 4 / 5; max-height: calc(100vh - 140px); max-height: calc(100svh - 140px); border-radius: 6px; overflow: hidden;
   border: 1px solid var(--border); background: var(--surface);
 }
 .scene-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -32,17 +32,17 @@
 .scene-wipe {
   position: absolute; top: 0; bottom: 0; width: 3px; background: var(--amber);
   left: calc(var(--p, 0) * 100%); transform: translateX(-50%);
-  opacity: calc(1 - max(0, (var(--p, 0) - .97) * 33)); pointer-events: none;
+  pointer-events: none;
 }
 .scene-tag {
   position: absolute; top: 12px; padding: 4px 10px; border-radius: 100px; font-size: .68rem;
   font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: rgba(24,24,26,.78); color: var(--white);
 }
-.scene-tag.l { left: 12px; } .scene-tag.r { right: 12px; color: var(--amber); }
+.scene-tag.l { left: 12px; color: var(--amber); } .scene-tag.r { right: 12px; }
 
 /* ---------- Before / after sliders ---------- */
 .wash-proof { gap: 16px 20px; }
-.ba { flex: 0 1 220px; min-width: 0; margin: 0; }
+.ba { flex: 0 1 200px; min-width: 0; margin: 0; }
 .ba-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; --pos: 50%; background: var(--black); touch-action: pan-y; }
 .ba-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ba-frame .ba-after { clip-path: inset(0 0 0 var(--pos)); }
@@ -72,9 +72,6 @@
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, var(--black) 0%, rgba(24,24,26,.55) 30%, rgba(24,24,26,.55) 70%, var(--black) 100%);
 }
-.booking-section.has-bg::after { background: linear-gradient(180deg, rgba(24,24,26,.82), rgba(24,24,26,.7)); }
-.booking-section.has-bg { background: var(--black); }
-#area.has-bg { padding: 8px 0 56px; }
 #about.has-bg { padding: 8px 0 56px; }
 
 /* ---------- Scroll reveals (JS adds .js to <html>) ---------- */
@@ -85,7 +82,7 @@
 
 /* ---------- Small screens ---------- */
 @media (max-width: 820px) {
-  .scene-track { height: 220vh; }
+  .scene-track { height: 220vh; height: 220svh; }
   .scene-stage { grid-template-columns: 1fr; gap: 16px; align-content: center; padding-top: 12px; }
   .scene-media { order: -1; width: min(70vw, 300px); max-height: 46vh; }
   .scene-caption { min-height: 4.6em; }
@@ -106,3 +103,17 @@
 .how .steps { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 900px) { .how .steps { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .how .steps { grid-template-columns: 1fr; } }
+
+/* iOS Safari fixes: overflow-x:hidden on body breaks position:sticky, so clip instead */
+html, body { overflow-x: clip; }
+.scene-media { -webkit-transform: translateZ(0); transform: translateZ(0); }
+.scene-media .after { will-change: clip-path; -webkit-clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); }
+.scene-bar i { transform-origin: left; width: 100%; transform: scaleX(var(--p, 0)); }
+
+.ba-range { touch-action: pan-y; }
+
+/* Phones: stack sliders at a usable size */
+@media (max-width: 640px) {
+  .wash-proof { flex-direction: column; align-items: flex-start; }
+  .ba { flex: none; width: 100%; max-width: 300px; }
+}
