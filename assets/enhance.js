@@ -4,7 +4,32 @@
 
   // Pinned scroll scene: scroll progress drives the wipe
   var scene = document.getElementById('scene');
-  if (scene && !reduce) {
+  var auto = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+  if (scene && !reduce && auto) {
+    // Touch / small screens: play the wipe once when the scene is in view (no pinning, no scroll maths)
+    var acaps = scene.querySelectorAll('.scene-caption p');
+    var played = false;
+    var playWipe = function () {
+      played = true;
+      var t0 = null, dur = 2600;
+      (function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        scene.style.setProperty('--p', e.toFixed(4));
+        acaps[0].classList.toggle('on', e < 0.5);
+        acaps[1].classList.toggle('on', e >= 0.5);
+        if (k < 1) requestAnimationFrame(step);
+      })(performance.now());
+    };
+    scene.style.setProperty('--p', 0);
+    acaps[0].classList.add('on');
+    if ('IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting && !played) { sio.disconnect(); setTimeout(playWipe, 350); }
+      }, { threshold: 0.6 });
+      sio.observe(scene.querySelector('.scene-media'));
+    } else { scene.style.setProperty('--p', 1); acaps[1].classList.add('on'); acaps[0].classList.remove('on'); }
+  } else if (scene && !reduce) {
     var track = scene.querySelector('.scene-track');
     var caps = scene.querySelectorAll('.scene-caption p');
     var stage = scene.querySelector('.scene-stage');

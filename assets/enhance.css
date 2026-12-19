@@ -117,3 +117,11 @@ html, body { overflow-x: clip; }
   .wash-proof { flex-direction: column; align-items: flex-start; }
   .ba { flex: none; width: 100%; max-width: 300px; }
 }
+
+/* Touch and small screens: no pinned scene. iOS Safari mishandles sticky + the sliding toolbar,
+   so the wipe plays once when the scene scrolls into view instead. */
+@media (max-width: 820px), (pointer: coarse) {
+  .scene-track { height: auto; }
+  .scene-stage { position: static; height: auto; min-height: 0; padding-top: 56px; padding-bottom: 56px; }
+  .scene-hint { display: none; }
+}
