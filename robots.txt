@@ -4,8 +4,6 @@
 # Search engines
 User-agent: *
 Allow: /
-Disallow: /privacy.html
-Disallow: /crm.html
 
 # AI assistants & answer engines - explicitly welcome to read and cite this site
 User-agent: GPTBot
