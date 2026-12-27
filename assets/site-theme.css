@@ -1,0 +1,65 @@
+/* Page theme: black hero bands, white content, charcoal feature cards.
+   On white: orange for large headings, dark orange for small text.
+   On dark: amber. Buttons are amber with black text everywhere. */
+
+/* White areas: flip the text and surface tokens. */
+.light, main.page { --white: #18181A; --text: #2C2C2E; --muted: #55555A; --surface: #F6F6F7; --border: #DEDEE1; background: #FFFFFF; color: var(--text); color-scheme: light; }
+.light { --surface: #FFFFFF; }
+.light .section-tag, main.page .eyebrow, main.page .steps3 .n { color: var(--orange-dark); }
+.light .section-title .accent { color: var(--orange); }
+.light .text-link, main.page .text-link, main.page .guide-body a:not(.btn), main.page .crumbs a:hover { color: var(--orange-dark); }
+.light .acc summary::after, main.page .acc summary::after { color: var(--orange-dark); }
+main.page .faq:hover, main.page .acc:hover, main.page .acc[open] { border-color: var(--orange); }
+
+/* Dark areas inside white pages keep the dark tokens. */
+.light .dark-card, main.page .svc-hero, main.page .page-head, main.page .crumbs {
+  --white: #FFFFFF; --text: #E8E8E8; --muted: #B5B5B8; --surface: #222224; --border: #56565A; color: var(--text); color-scheme: dark; }
+.light .dark-card { background: #2C2C2E; }
+
+/* Full-width black band behind each page heading. */
+main.page { padding-top: 0; }
+main.page .svc-hero, main.page .page-head, main.page .crumbs { background: #18181A; box-shadow: 0 0 0 100vmax #18181A; clip-path: inset(0 -100vmax); }
+main.page .svc-hero, main.page .page-head { padding: 48px 0; margin-bottom: 48px; }
+main.page .crumbs { padding-top: 28px; margin-bottom: 0; color: var(--muted); }
+main.page .crumbs + .svc-hero, main.page .crumbs + .page-head { padding-top: 20px; }
+main.page .svc-hero .eyebrow, main.page .page-head .eyebrow, main.page .crumbs a:hover { color: var(--amber); }
+
+/* Small labels and icons on dark use amber. */
+.how .step-num, .light .dark-card .premium-tag, .light .dark-card .tick, .light .dark-card .why-icon,
+#about .section-tag, .how .section-tag, .booking-section .section-tag { color: var(--amber); }
+.light .dark-card .btn-ghost:hover, main.page .svc-hero .btn-ghost:hover { border-color: #FFFFFF; color: #FFFFFF; }
+
+/* Quote form: white card on charcoal. */
+.form-card.light { border: 0; border-top: 4px solid var(--amber); }
+.form-card.light input, .form-card.light select, .form-card.light textarea { border-color: #8E8E93; }
+.form-card.light input:focus, .form-card.light select:focus, .form-card.light textarea:focus { border-color: var(--orange); }
+.form-card.light .form-error { color: var(--orange-dark); }
+.form-card.light :focus-visible, main.page :focus-visible { outline-color: var(--orange-dark); }
+.form-card.light .form-success { border-color: var(--orange); }
+.form-card.light .form-success h4, .form-card.light .form-success a { color: var(--orange-dark); }
+
+/* Links and service-area tiles on white. */
+main.page .legal a.inline, main.page .acc-body a:not(.btn):not(.hub), main.page .hub.current strong { color: var(--orange-dark); }
+main.page .acc-body a.text-link, main.page .acc-body p a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+main.page a.hub:hover, main.page .hub.current { border-color: var(--orange); }
+
+/* Headings on black bands are pure white. */
+main.page .svc-hero h1, main.page .page-head h1 { color: #FFFFFF; }
+/* Icons on dark areas all use amber. */
+#about .why-icon, .hero .assurance svg, .top-bar-link svg { color: var(--amber); }
+/* Outline buttons stay visible on white. */
+.light .btn-ghost, main.page .btn-ghost { border-color: #8E8E93; }
+.light .dark-card .btn-ghost, main.page .svc-hero .btn-ghost { border-color: #6E6E73; }
+
+/* Polishing page: two larger photos. */
+main.page .svc-gallery.fronts { grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; }
+main.page .svc-gallery.fronts picture:last-child { grid-column: auto; }
+main.page .svc-gallery.fronts img { aspect-ratio: 4 / 5; }
+@media (max-width: 640px) { main.page .svc-gallery.fronts { grid-template-columns: 1fr; } }
+
+/* Amber key words in headings on black bands. */
+main.page .svc-hero h1 .accent, main.page .page-head h1 .accent { color: var(--amber); }
+
+/* Small headings: the condensed face needs more size to read well. */
+.how .step h3, #about h3, .form-card h3 { font-size: 1.4rem; line-height: 1.15; letter-spacing: .01em; }
+main.page .faq h2, .acc summary, main.page .acc summary, main.page h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: .01em; }

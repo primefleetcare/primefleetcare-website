@@ -54,13 +54,6 @@
     scene.querySelectorAll('.scene-caption p').forEach(function (p) { p.classList.add('on'); });
   }
 
-  // Before / after sliders
-  document.querySelectorAll('.ba-frame').forEach(function (f) {
-    var input = f.querySelector('.ba-range');
-    function set() { f.style.setProperty('--pos', input.value + '%'); }
-    input.addEventListener('input', set); set();
-  });
-
   // Scroll reveals
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
