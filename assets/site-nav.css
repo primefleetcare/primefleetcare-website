@@ -22,3 +22,7 @@
   .nav-cta{padding:9px 12px;font-size:.8rem}
   .sn-burger{width:40px;height:40px}
 }
+
+/* Call bar on phones (the homepage has its own inline copy). */
+.mobile-call-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--amber,#F5871F);color:#18181A;font-weight:700;font-size:.95rem;padding:16px;text-align:center;text-decoration:none;z-index:99}
+@media (max-width:600px){.mobile-call-bar{display:block}body{padding-bottom:60px}}

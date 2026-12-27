@@ -1,4 +1,10 @@
 (function(){
+  if(document.querySelector('.mobile-call-bar'))return;
+  var c=document.createElement('a');c.className='mobile-call-bar';c.href='tel:0449162476';
+  c.setAttribute('aria-label','Call Prime Fleet Care');c.textContent='Call now · 0449 162 476';
+  document.body.appendChild(c);
+})();
+(function(){
   var inner=document.querySelector('.nav-inner'),links=document.querySelectorAll('.nav-links a');
   if(!inner||!links.length||document.getElementById('hamburger'))return;
   var burger=document.createElement('button');

@@ -32,7 +32,7 @@ main.page .svc-hero .eyebrow, main.page .page-head .eyebrow, main.page .crumbs a
 /* Quote form: white card on charcoal. */
 .form-card.light { border: 0; border-top: 4px solid var(--amber); }
 .form-card.light input, .form-card.light select, .form-card.light textarea { border-color: #8E8E93; }
-.form-card.light input:focus, .form-card.light select:focus, .form-card.light textarea:focus { border-color: var(--orange); }
+.form-card.light input:focus, .form-card.light select:focus, .form-card.light textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange); }
 .form-card.light .form-error { color: var(--orange-dark); }
 .form-card.light :focus-visible, main.page :focus-visible { outline-color: var(--orange-dark); }
 .form-card.light .form-success { border-color: var(--orange); }
